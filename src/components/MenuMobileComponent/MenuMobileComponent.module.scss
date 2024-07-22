@@ -1,0 +1,106 @@
+.iconMenuContainer {
+    cursor: pointer;
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+
+    @media (min-width:768px) {
+        display: none;
+    }
+  }
+  
+  .menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80%; 
+    max-width: 300px; 
+    height: 100%;
+    background-color: #ffffff;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: 1000; 
+    overflow-x: hidden; 
+  }
+  
+  .menuOpen {
+    transform: translateX(10%); 
+  }
+  
+  .menuHeader {
+    width: 100%;
+    background: linear-gradient(90deg, #6845FD 0%, #5142ED 26%, #183BC5 79%, #0038B5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .closeIconContainer {
+    cursor: pointer;
+    margin-right: 3rem;
+  }
+  
+  .navigationContainer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-right: 10rem;
+    gap: 3rem;
+  
+  }
+
+  .navList{
+    list-style: none;
+    gap: 2rem;
+  }
+
+  .navItem {
+    margin-bottom: 2rem;
+  
+    a {
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      font-size: 0.8rem;
+      position: relative; 
+  
+      &:hover {
+        text-decoration: none;
+      }
+  
+      &:hover::after {
+        content: '';
+        position: absolute;
+        bottom: -8px; 
+        left: 0;
+        width: 50%; 
+        height: 1px; 
+        background-color: rgb(0, 0, 0); 
+        transition: width 0.3s ease-in-out;
+      }
+    }
+  }
+  
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 999; 
+  }
+
+  .active a {
+    color: #000000; 
+    text-decoration: underline;
+    text-underline-offset: 14px;
+  }
+
