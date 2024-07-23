@@ -9,6 +9,10 @@
       height: auto; 
       margin-bottom: 0rem;
     }
+    @media (min-width: 770px) and (max-width: 1500px) {
+      height: 100vh;
+      gap: 1rem;
+  }
   }
   
   .half-blue {

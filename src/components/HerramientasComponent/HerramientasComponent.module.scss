@@ -7,14 +7,14 @@
         flex-direction: column;
         height: 75vh;
     }
-    @media (max-width:1280px) {
-        height: 100vh;
+    // @media (max-width:1280px) {
+    //     height: 100vh;
+    //     gap: 1rem;
+    //   }
+    @media (min-width: 770px) and (max-width: 1500px) {
+        height: 110vh;
         gap: 1rem;
-      }
-      @media (max-width:1500px) {
-        height: 90vh;
-        gap: 1rem;
-      }
+    }
 }
 
 .half-blue {
