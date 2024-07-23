@@ -11,6 +11,14 @@
       gap: 1rem;
       margin-bottom: 2rem;
     }
+    @media (max-width:1280px) {
+      height: 60vh;
+      gap: 1rem;
+    }
+    @media (max-width:1500px) {
+      height: 60vh;
+      gap: 1rem;
+    }
   }
   
   .header-section {

@@ -9,6 +9,14 @@
         height: auto;
         gap: 1rem;
     }
+    @media (max-width:1280px) {
+      height: 100%;
+      gap: 1rem;
+    }
+    @media (max-width:1500px) {
+      height: 100%;
+      gap: 1rem;
+    }
   }
   
   .title-container {
