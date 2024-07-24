@@ -7,9 +7,11 @@ import MenuMobile from "../MenuMobileComponent/MenuMobileComponent";
 export const NavbarComponent = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-
+  
   useEffect(() => {
+    console.log("use efect ejecutadose")
     const handleScroll = () => {
+      console.log(window.scrollY, "pepeee");
       if (window.scrollY > 300) {
         setScrolled(true);
       } else {
@@ -17,11 +19,13 @@ export const NavbarComponent = () => {
       }
 
       const sections = document.querySelectorAll("section");
+      console.log(sections.length, "sec");
       sections.forEach((sec) => {
         const top = window.scrollY;
         const offset = sec.offsetTop - 150;
         const height = sec.offsetHeight;
         const id = sec.getAttribute("id");
+        console.log(id, "id");
 
         if (top >= offset && top < offset + height) {
           setActiveSection(id || "");
@@ -30,8 +34,10 @@ export const NavbarComponent = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
+    
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      
     };
   }, []);
 

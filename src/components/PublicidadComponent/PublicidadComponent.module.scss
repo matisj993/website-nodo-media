@@ -13,6 +13,14 @@
       height: 100vh;
       gap: 1rem;
   }
+  @media (min-width: 1500px) and (max-width: 1799px) {
+    height: 100vh;
+    gap: 1rem;
+}
+@media (min-width: 1800px) {
+  height: 60vh;
+  gap: 1rem;
+}
   }
   
   .half-blue {

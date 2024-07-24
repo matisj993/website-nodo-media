@@ -1,4 +1,5 @@
 'use client'
+import { useEffect } from "react";
 import styles from "./ComoLoHacemos.module.scss";
 import { motion, Variants } from "framer-motion";
 
@@ -65,6 +66,7 @@ export const ComoLoHacemosComponent = () => {
       text: "Ajustes de segmentación, presupuesto y pujas para mejorar su rendimiento en tiempo real.",
     },
   ];
+
   return (
     <motion.div initial="offscreen"
     whileInView="onscreen"

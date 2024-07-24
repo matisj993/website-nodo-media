@@ -13,10 +13,19 @@
       height: 100%;
       gap: 1rem;
     }
-    @media (max-width:1500px) {
+    @media (min-width: 770px) and (max-width: 1499px) {
       height: 100%;
       gap: 1rem;
-    }
+  }
+    @media (min-width: 1500px) and (max-width: 1799px) {
+      height: 130vh;
+      gap: 1rem;
+  }
+  @media (min-width: 1800px){
+    height: 95vh;
+    gap: 1rem;
+}
+  
   }
   
   .title-container {

@@ -14,7 +14,10 @@
     @media (max-width:768px) {
         height:40vh;
         align-items: flex-start;
-
+    }
+    @media (min-width: 1500px) {
+        height: 80vh;
+        gap: 1rem;
     }
 }
 
