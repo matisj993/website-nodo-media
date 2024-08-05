@@ -7,7 +7,7 @@ export const PaidMediaComponent = () => {
   const textVariants: Variants = {
     offscreen: {
       opacity: 0,
-      y: 600,
+      y: 400,
     },
     onscreen: {
       opacity: 1,
@@ -15,7 +15,7 @@ export const PaidMediaComponent = () => {
       transition: {
         type: "spring",
         bounce: 0.2,
-        duration: 3,
+        duration: 1,
         delay: 0,
       },
     },

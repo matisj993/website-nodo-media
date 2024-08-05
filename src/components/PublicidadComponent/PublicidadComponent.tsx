@@ -6,7 +6,7 @@ const containerVariants: Variants = {
   offscreen: {},
   onscreen: {
     transition: {
-      staggerChildren: 0.8,
+      staggerChildren: 0.3,
     },
   },
 };

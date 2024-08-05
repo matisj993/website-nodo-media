@@ -16,7 +16,7 @@ const textVariants: Variants = {
     transition: {
       type: "spring",
       bounce: 0.2,
-      duration: 5,
+      duration: 2,
       delay: 0,
     },
   },

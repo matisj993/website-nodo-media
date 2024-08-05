@@ -14,7 +14,7 @@ const textVariants: Variants = {
     transition: {
       type: "spring",
       bounce: 0.2,
-      duration: 3,
+      duration: 2,
       delay: 0,
     },
   },
@@ -24,7 +24,7 @@ const containerVariants: Variants = {
   offscreen: {},
   onscreen: {
     transition: {
-      staggerChildren: 0.8,
+      staggerChildren: 0.3,
     },
   },
 };
