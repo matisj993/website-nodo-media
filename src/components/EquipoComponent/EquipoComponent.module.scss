@@ -15,6 +15,11 @@
         justify-content: center;
         height:40vh;
     }
+
+    @media (min-width: 770px) and (max-width: 1099px) {
+        height: auto;
+        padding: 10rem 0rem;
+     }
 }
 
 .section-title {
@@ -44,6 +49,9 @@
         width: 90%;
         text-align: center;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+        font-size: 2rem;
+     }
 }
 
 .text-container {
@@ -57,6 +65,7 @@
         padding-left: 0rem;
         align-items: center;
     }
+
 
 }
 
@@ -84,4 +93,7 @@
         line-height: normal;
         text-align: center;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+        font-size: 1rem;
+     }
 }

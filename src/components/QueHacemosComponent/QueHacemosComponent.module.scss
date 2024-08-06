@@ -14,16 +14,20 @@
       gap: 1rem;
     }
     @media (min-width: 770px) and (max-width: 1099px) {
-      height: 100%;
+      height: auto;
       gap: 1rem;
+      padding-bottom: 5%;
   }
     @media (min-width: 1100px) and (max-width: 1499px) {
       height: 100%;
       gap: 1rem;
+      padding-bottom: 5%;
+
   }
     @media (min-width: 1500px) and (max-width: 1799px) {
-      height: 130vh;
+      height: auto;
       gap: 1rem;
+      padding-bottom: 5%;
   }
   @media (min-width: 1800px){
     height: 95vh;
@@ -96,6 +100,10 @@
         width: 100px;
         height: 100px;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+      width: 70px;
+      height: 70px;
+  }
   }
   
   .title-card {
@@ -106,6 +114,9 @@
     @media (max-width:768px) {
         font-size: 1rem;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+      font-size: 1rem;
+  }
   }
   
   .info-card {
@@ -118,5 +129,8 @@
         line-height: 1rem;
 
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+      font-size: 1rem;
+  }
   }
   

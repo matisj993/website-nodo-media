@@ -8,11 +8,13 @@
         height: 75vh;
     }
     @media (min-width: 770px) and (max-width: 1499px) {
-        height: 110vh;
+        height: auto;
+        padding-bottom: 10%;
         gap: 1rem;
     }
     @media (min-width: 1500px) and (max-width: 1799px) {
-        height: 100vh;
+        height: auto;
+        
         gap: 1rem;
     }
     @media (min-width: 1800px){
@@ -41,7 +43,7 @@
 
 .half-white {
     width: 50%;
-    height: 100%;
+    height: auto;
     position: relative;
     display: flex;
     justify-content: center;
@@ -54,6 +56,8 @@
         width: 100%;
         height: 25vh;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+       height: auto;   }
 
 }
 
@@ -81,6 +85,11 @@
         font-size: 0.7rem;
         margin-bottom: 2rem;
     }
+
+    @media (min-width: 770px) and (max-width: 1099px) {
+        font-size: 0.8rem;
+
+    }
   }
 
 .title {
@@ -94,6 +103,9 @@
     @media (max-width:768px) {
         font-size: 1.5rem;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+        font-size: 2rem;
+     }
 }
 
 
@@ -110,6 +122,9 @@
 
 
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+        font-size: 1rem;
+     }
 
 }
 
@@ -125,8 +140,10 @@
         gap: 0rem 1rem;
         grid-template-columns: repeat(2, 1fr);
         margin-top: 16rem;
-
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+        gap: 0rem 1rem;
+        }
 }
 
 .icon-container {
@@ -144,6 +161,9 @@
         width: 140px;
         height: 100px;
     }
+    @media (min-width: 770px) and (max-width: 1099px) {
+        width: 140px;
+        height: 100px;     }
 }
 
 .icon-container:last-child {
