@@ -4,6 +4,7 @@ import { NavbarComponent } from "@/components/NavbarComponent/NavbarComponent";
 import type { Metadata } from "next";
 import { montserrat } from "@/app/utils/font"
 import '@/app/utils/styles/global.css'
+import GoogleTagManager from "../utils/googleTagManager/googleTagManager";
 
 
 
@@ -21,6 +22,7 @@ export default function RootLayout({
 
     <html>
       <body className={montserrat.className}>
+      <GoogleTagManager/>
       <NavbarComponent />
        {children}
       <FooterComponent />
