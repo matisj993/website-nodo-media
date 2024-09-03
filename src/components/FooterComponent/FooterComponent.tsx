@@ -44,10 +44,10 @@ export const FooterComponent = () => {
       initial="offscreen"
       whileInView="onscreen"
       viewport={{ once: true, amount: 0.2 }}
-      
+
       className={styles["hero"]}
     >
-      <motion.div variants={textAnimation}className={styles["info-container"]}>
+      <motion.div variants={textAnimation} className={styles["info-container"]}>
         <div className={styles["logo-container"]}>
           <img
             src="/img/nodoLogo.svg"
@@ -69,7 +69,8 @@ export const FooterComponent = () => {
         </div>
         <div className={styles["socialmedia-container"]}>
           {redes.map((red, index) => (
-            <a href={red.url} key={index} className={styles["red-container"]}>
+            <a href={red.url} key={index} target="_blank"
+              rel="noopener noreferrer" className={styles["red-container"]}>
               <div className={styles["icon-container"]}>
                 <img className={styles["icon"]} src={red.src} alt={red.alt} />
               </div>
