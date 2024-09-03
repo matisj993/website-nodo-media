@@ -21,8 +21,6 @@ export async function POST(req: Request, response: Response) {
     process.env.EMAIL_USERNAME3,
   ];
 
-  console.log(recipients)
-
   try {
     const body = (await req.json()) as FormRequestInterface;
     const contentHtml = template(body);

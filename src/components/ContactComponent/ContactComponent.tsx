@@ -136,7 +136,6 @@ export const ContactComponent = ({
           variants={textVariants}
           className={styles["form-container"]}
         >
-          <p className={styles["required-text"]}>*Todos los campos son requeridos</p>
           
           <div className={styles["input-row"]}>
             <div className={`${styles["input-container"]} ${styles["input-container-half"]}`}>
@@ -234,6 +233,8 @@ export const ContactComponent = ({
               onChange={handleInputChange}
             />
           </div>
+
+          <p className={styles["required-text"]}>*Todos los campos son requeridos</p>
           
           <button disabled={isButtonDisabled} className={`${styles["button"]} ${isButtonDisabled ? styles["disabled"] : ""}`} type="submit">
             ENVIAR
