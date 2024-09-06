@@ -1,9 +1,14 @@
 'use client'
 
 import { ContactComponent } from "@/components/ContactComponent/ContactComponent";
+import axios from "axios";
 import { useState } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 export const ContactContainer = () => {
+
+  const { executeRecaptcha } = useGoogleReCaptcha();
+
 
     const [btnSubmitClicked, setBtnSubmitClicked] = useState(false);
     const [notification, setNotification] = useState<{
@@ -17,10 +22,39 @@ export const ContactContainer = () => {
     const handleSubmit = (async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setBtnSubmitClicked(true);
+
+
+    if (!executeRecaptcha) {
+      console.log("not available to execute rechaptcha");
+      return;
+    }
+
+    const gRecaptchaToken = await executeRecaptcha("inquirySubmit");
+
+
+    const resReCaptcha = await axios({
+      method: "post",
+      url: "/api/recaptcha",
+      data: {
+        gRecaptchaToken,
+      },
+      headers: {
+        Accept: "application/json, text/plain, */*",
+        "Content-Type": "application/json",
+      },
+    });
+
+
+    if (resReCaptcha?.data?.success === true) {
+      console.log(`Success with score: ${resReCaptcha?.data?.success}`);
+    } else {
+      console.log(`Failure with score: ${resReCaptcha?.data?.success}`);
+    }
     
         try {
-    
-          const formData = new FormData(e.currentTarget);
+
+          const form = e.target as HTMLFormElement;
+          const formData = new FormData(form);
           const name = formData.get('name') as string;
           const lastName = formData.get('lastName') as string;
           const email = formData.get('email') as string;

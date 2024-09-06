@@ -10,6 +10,13 @@ import { EquipoComponent } from "@/components/EquipoComponent/EquipoComponent";
 import { ClientesComponent } from "@/components/ClientesComponent/ClientesComponent";
 import { PartnersComponent } from "@/components/PartnersComponent/PartnersComponent";
 import { ContactContainer } from "@/containers/ContactContainer/ContactContainer";
+import { Metadata } from "next";
+
+
+export const metadata: Metadata = {
+  title: "Nodo - Paid Media Solutions",
+  description: "...",
+};
 
 export default function AppContainer() {
   return (

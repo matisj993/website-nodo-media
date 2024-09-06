@@ -17,8 +17,8 @@ export async function POST(req: Request, response: Response) {
 
   const recipients = [
     process.env.EMAIL_USERNAME,
-    process.env.EMAIL_USERNAME2,
-    process.env.EMAIL_USERNAME3,
+    // process.env.EMAIL_USERNAME2,
+    // process.env.EMAIL_USERNAME3,
   ];
 
   try {
@@ -49,6 +49,7 @@ export async function POST(req: Request, response: Response) {
     transporter.sendMail(mailOptions, (error: any, info: any) => {
       if (error) {
         console.log("Error al enviar el mail", error);
+        
       } else {
         console.log("Correo enviado", info);
       }
