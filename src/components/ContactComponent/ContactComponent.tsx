@@ -4,6 +4,8 @@ import { ChangeEvent, FormEvent, KeyboardEvent, useEffect, useState } from "reac
 import styles from "./ContactComponent.module.scss";
 import { motion, Variants } from "framer-motion";
 import NotifyComponent from "../NotifyComponent/NotifyComponent";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
+import axios from "axios";
 
 const textVariants: Variants = {
   offscreen: {
@@ -65,6 +67,7 @@ export const ContactComponent = ({
   });
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
 
+
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
@@ -109,11 +112,14 @@ export const ContactComponent = ({
     setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked);
   }, [formData, errors, btnSubmitClicked]);
 
-  const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (!isButtonDisabled) {
       handleSubmit(e);
     }
+
+    
   };
 
   return (

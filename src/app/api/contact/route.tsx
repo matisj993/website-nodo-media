@@ -49,6 +49,7 @@ export async function POST(req: Request, response: Response) {
     transporter.sendMail(mailOptions, (error: any, info: any) => {
       if (error) {
         console.log("Error al enviar el mail", error);
+        
       } else {
         console.log("Correo enviado", info);
       }
