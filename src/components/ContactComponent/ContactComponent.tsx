@@ -4,8 +4,6 @@ import { ChangeEvent, FormEvent, KeyboardEvent, useEffect, useState } from "reac
 import styles from "./ContactComponent.module.scss";
 import { motion, Variants } from "framer-motion";
 import NotifyComponent from "../NotifyComponent/NotifyComponent";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
-import axios from "axios";
 
 const textVariants: Variants = {
   offscreen: {
@@ -66,7 +64,7 @@ export const ContactComponent = ({
     phone: '',
   });
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-
+  const [isFormSubmitted, setIsFormSubmitted] = useState(false); // Estado para controlar si el formulario fue enviado
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -109,17 +107,16 @@ export const ContactComponent = ({
     const areAllFieldsValid = 
     Object.values(formData).every(field => field.trim() !== '') &&
     Object.values(errors).every(error => error === '');
-    setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked);
-  }, [formData, errors, btnSubmitClicked]);
+    setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked || isFormSubmitted); // Deshabilitar el botón si el formulario ya fue enviado
+  }, [formData, errors, btnSubmitClicked, isFormSubmitted]);
 
   const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!isButtonDisabled) {
       handleSubmit(e);
+      setIsFormSubmitted(true); // Marcar el formulario como enviado después del envío
     }
-
-    
   };
 
   return (
@@ -142,7 +139,6 @@ export const ContactComponent = ({
           variants={textVariants}
           className={styles["form-container"]}
         >
-          
           <div className={styles["input-row"]}>
             <div className={`${styles["input-container"]} ${styles["input-container-half"]}`}>
               <label className={styles["label"]} htmlFor="name">
