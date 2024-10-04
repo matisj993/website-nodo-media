@@ -3,6 +3,7 @@
 import { ChangeEvent, FormEvent, KeyboardEvent, useEffect, useState } from "react";
 import styles from "./ContactComponent.module.scss";
 import { motion, Variants } from "framer-motion";
+import { useRouter } from "next/navigation"; 
 import NotifyComponent from "../NotifyComponent/NotifyComponent";
 
 const textVariants: Variants = {
@@ -51,6 +52,7 @@ export const ContactComponent = ({
     isOpen: boolean;
   };
 }) => {
+  const router = useRouter(); 
   const [formData, setFormData] = useState({
     name: '',
     lastName: '',
@@ -64,7 +66,7 @@ export const ContactComponent = ({
     phone: '',
   });
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [isFormSubmitted, setIsFormSubmitted] = useState(false); // Estado para controlar si el formulario fue enviado
+  const [isFormSubmitted, setIsFormSubmitted] = useState(false); 
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -107,7 +109,7 @@ export const ContactComponent = ({
     const areAllFieldsValid = 
     Object.values(formData).every(field => field.trim() !== '') &&
     Object.values(errors).every(error => error === '');
-    setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked || isFormSubmitted); // Deshabilitar el botón si el formulario ya fue enviado
+    setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked || isFormSubmitted); 
   }, [formData, errors, btnSubmitClicked, isFormSubmitted]);
 
   const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -115,9 +117,29 @@ export const ContactComponent = ({
 
     if (!isButtonDisabled) {
       handleSubmit(e);
-      setIsFormSubmitted(true); // Marcar el formulario como enviado después del envío
+      setIsFormSubmitted(true); 
     }
   };
+
+  useEffect(() => {
+
+    if (notification.isOpen && isFormSubmitted) {
+      setTimeout(() => {
+        router.push("/"); 
+      }, 2000); 
+
+      setFormData({
+        name: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        city: '',
+        message: '',
+      });
+
+      setIsButtonDisabled(false);
+    }
+  }, [notification.isOpen, isFormSubmitted, router]);
 
   return (
     <motion.section
