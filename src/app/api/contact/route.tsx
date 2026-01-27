@@ -1,5 +1,6 @@
 import { template } from "@/app/utils/email/template";
 import { NextResponse } from "next/server";
+import { validateRecaptchaToken } from "@/utils/recaptcha/recaptcha";
 const nodemailer = require("nodemailer");
 
 export interface FormRequestInterface {
@@ -11,9 +12,10 @@ export interface FormRequestInterface {
     phone: string;
     message: string;
   };
+  recaptchaToken: string;
 }
 
-export async function POST(req: Request, response: Response) {
+export async function POST(req: Request) {
 
   const recipients = [
     process.env.EMAIL_USERNAME,
@@ -23,6 +25,15 @@ export async function POST(req: Request, response: Response) {
 
   try {
     const body = (await req.json()) as FormRequestInterface;
+    
+    const isValidToken = await validateRecaptchaToken(body.recaptchaToken);
+    if (!isValidToken) {
+      return NextResponse.json(
+        { message: "Invalid reCAPTCHA token", status: 400 },
+        { status: 400 }
+      );
+    }
+
     const contentHtml = template(body);
 
     const transporter = nodemailer.createTransport({
@@ -46,14 +57,7 @@ export async function POST(req: Request, response: Response) {
       html: contentHtml
     };
 
-    transporter.sendMail(mailOptions, (error: any, info: any) => {
-      if (error) {
-        console.log("Error al enviar el mail", error);
-        
-      } else {
-        console.log("Correo enviado", info);
-      }
-    });
+    await transporter.sendMail(mailOptions);
 
     return NextResponse.json(
       { message: "Message sent", status: 200 },
