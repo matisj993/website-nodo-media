@@ -6,6 +6,13 @@ import { WeMakeDifferentComponent } from "@/components/WeMakeDifferentComponent/
 import { OurApproachComponent } from "@/components/OurApproachComponent/OurApproachComponent";
 import { WhatWeDoComponent } from "@/components/WhatWeDoComponent/WhatWeDoComponent";
 import { ContactContainer } from "@/containers/ContactContainer/ContactContainer";
+import { Metadata } from "next";
+
+
+export const metadata: Metadata = {
+  title: "Nodo - Paid Media Solutions",
+  description: "...",
+};
 
 export default function AppContainer() {
   return (

@@ -3,6 +3,7 @@
 import { ChangeEvent, FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import styles from "./ContactComponent.module.scss";
 import { motion, Variants } from "framer-motion";
+import { useRouter } from "next/navigation"; 
 import NotifyComponent from "../NotifyComponent/NotifyComponent";
 import { useBreakpoints } from '@/app/hooks/useBreakpoints';
 import Script from "next/script";
@@ -18,7 +19,7 @@ const textVariants: Variants = {
     transition: {
       type: "spring",
       bounce: 0.2,
-      duration: 5,
+      duration: 2,
       delay: 0,
     },
   },
@@ -94,8 +95,8 @@ export const ContactComponent = ({
     const areAllFieldsValid = 
     Object.values(formData).every(field => field.trim() !== '') &&
     Object.values(errors).every(error => error === '');
-    setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked);
-  }, [formData, errors, btnSubmitClicked]);
+    setIsButtonDisabled(!areAllFieldsValid || btnSubmitClicked || isFormSubmitted); 
+  }, [formData, errors, btnSubmitClicked, isFormSubmitted]);
 
   useEffect(() => {
     // Function to initialize ReCAPTCHA
@@ -170,6 +171,7 @@ export const ContactComponent = ({
 
   const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (!isButtonDisabled) {
         isSubmittingRef.current = true;
         if (window.grecaptcha) {
@@ -177,6 +179,26 @@ export const ContactComponent = ({
         }
     }
   };
+
+  useEffect(() => {
+
+    if (notification.isOpen && isFormSubmitted) {
+      setTimeout(() => {
+        router.push("/"); 
+      }, 2000); 
+
+      setFormData({
+        name: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        city: '',
+        message: '',
+      });
+
+      setIsButtonDisabled(false);
+    }
+  }, [notification.isOpen, isFormSubmitted, router]);
 
   return (
     <div className={styles["container-contact"]} id="ContactComponent">

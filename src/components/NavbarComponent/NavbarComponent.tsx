@@ -10,7 +10,7 @@ import CustomButton from "../reusableComponent/CustomButton/CustomButton";
 export const NavbarComponent = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-
+  
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 300) {
@@ -33,8 +33,10 @@ export const NavbarComponent = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
+    
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      
     };
   }, []);
 

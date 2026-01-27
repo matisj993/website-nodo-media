@@ -28,7 +28,7 @@ const images = [
       transition: {
         type: "spring",
         bounce: 0.2,
-        duration: 4,
+        duration: 2,
         delay: 0,
       },
     },
